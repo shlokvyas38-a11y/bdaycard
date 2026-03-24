@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: #0b1d3a; /* navy */
+    color: #f8f4e3; /* ivory */
+    text-align: center;
+}
+
+/* CENTER CONTENT */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #d4af37; /* gold */
+}
+
+p {
+    font-size: 1.2rem;
+}
+
+/* BUTTON */
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #d4af37;
+    color: #0b1d3a;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+/* BALLOONS */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 50px;
+    background: gold;
+    border-radius: 50%;
+    animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-120vh); }
+}
+
+/* FLOWERS */
+.flower {
+    position: absolute;
+    top: -50px;
+    font-size: 20px;
+    animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(120vh); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Birthday ❤️</h1>
+    <p>You make my world brighter every single day.</p>
+    <button onclick="playMusic()">Tap to Celebrate 🎉</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* PLAY MUSIC (mobile safe) */
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+/* CREATE BALLOONS */
+function createBalloon() {
+    const b = document.createElement("div");
+    b.classList.add("balloon");
+
+    b.style.left = Math.random() * 100 + "vw";
+    b.style.background = ["#d4af37","#f8f4e3","#c9a227"][Math.floor(Math.random()*3)];
+    b.style.animationDuration = (6 + Math.random()*4) + "s";
+
+    document.body.appendChild(b);
+
+    setTimeout(() => b.remove(), 10000);
+}
+
+/* CREATE FLOWERS */
+function createFlower() {
+    const f = document.createElement("div");
+    f.classList.add("flower");
+    f.innerHTML = "🌸";
+
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.animationDuration = (5 + Math.random()*3) + "s";
+
+    document.body.appendChild(f);
+
+    setTimeout(() => f.remove(), 8000);
+}
+
+/* CONTINUOUS ANIMATION */
+setInterval(createBalloon, 800);
+setInterval(createFlower, 600);
+
+</script>
+
+</body>
+</html>
