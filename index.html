@@ -3,56 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday ❤️</title>
+<title>Happy Birthday Krisha ❤️</title>
 
 <style>
 body {
     margin: 0;
     overflow: hidden;
     font-family: 'Poppins', sans-serif;
-    background: #0b1d3a; /* navy */
-    color: #f8f4e3; /* ivory */
+    background: #0b1d3a;
+    color: #f8f4e3;
     text-align: center;
 }
 
-/* CENTER CONTENT */
 .container {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 2;
+    width: 90%;
+}
+
+.name {
+    font-size: 2rem;
+    color: #d4af37;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    border-right: 2px solid #d4af37;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
 }
 
 h1 {
-    font-size: 2.2rem;
-    color: #d4af37; /* gold */
+    font-size: 2rem;
+    margin: 10px 0;
 }
 
 p {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
 }
 
-/* BUTTON */
 button {
-    padding: 10px 20px;
+    padding: 12px 22px;
     border: none;
     background: #d4af37;
     color: #0b1d3a;
     font-weight: bold;
-    border-radius: 8px;
-    margin-top: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
 }
 
-/* BALLOONS */
 .balloon {
     position: absolute;
     bottom: -100px;
     width: 40px;
     height: 50px;
-    background: gold;
     border-radius: 50%;
-    animation: floatUp 8s linear infinite;
+    animation: floatUp linear infinite;
 }
 
 @keyframes floatUp {
@@ -60,12 +73,11 @@ button {
     100% { transform: translateY(-120vh); }
 }
 
-/* FLOWERS */
 .flower {
     position: absolute;
     top: -50px;
     font-size: 20px;
-    animation: fall 6s linear infinite;
+    animation: fall linear infinite;
 }
 
 @keyframes fall {
@@ -79,24 +91,37 @@ button {
 <body>
 
 <div class="container">
+    <div class="name" id="name"></div>
     <h1>Happy Birthday ❤️</h1>
-    <p>You make my world brighter every single day.</p>
-    <button onclick="playMusic()">Tap to Celebrate 🎉</button>
+    <p>You make my world softer, calmer, and brighter every day.</p>
+    <button onclick="start()">Tap to Begin 🎶</button>
 </div>
 
-<!-- AUDIO -->
 <audio id="music" loop>
-    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_4c1c3b7c2f.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 
-/* PLAY MUSIC (mobile safe) */
-function playMusic() {
-    document.getElementById("music").play();
+const name = "Krisha ❤️";
+
+/* TYPE EFFECT */
+let i = 0;
+function typeEffect() {
+    if (i < name.length) {
+        document.getElementById("name").innerHTML += name.charAt(i);
+        i++;
+        setTimeout(typeEffect, 100);
+    }
 }
 
-/* CREATE BALLOONS */
+/* START */
+function start() {
+    document.getElementById("music").play();
+    typeEffect();
+}
+
+/* BALLOONS */
 function createBalloon() {
     const b = document.createElement("div");
     b.classList.add("balloon");
@@ -106,11 +131,10 @@ function createBalloon() {
     b.style.animationDuration = (6 + Math.random()*4) + "s";
 
     document.body.appendChild(b);
-
     setTimeout(() => b.remove(), 10000);
 }
 
-/* CREATE FLOWERS */
+/* FLOWERS */
 function createFlower() {
     const f = document.createElement("div");
     f.classList.add("flower");
@@ -120,13 +144,11 @@ function createFlower() {
     f.style.animationDuration = (5 + Math.random()*3) + "s";
 
     document.body.appendChild(f);
-
     setTimeout(() => f.remove(), 8000);
 }
 
-/* CONTINUOUS ANIMATION */
-setInterval(createBalloon, 800);
-setInterval(createFlower, 600);
+setInterval(createBalloon, 900);
+setInterval(createFlower, 700);
 
 </script>
 
